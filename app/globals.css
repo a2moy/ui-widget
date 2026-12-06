@@ -1,49 +1,163 @@
+/*
+ * Design tokens. Every colour in the UI goes through one of these.
+ * Light values come straight from the Figma file; dark values are derived.
+ * Each token is a registered <color> so it can be *transitioned*: tiles
+ * animate these variables with a per-tile delay, which is what makes the
+ * theme switch ripple across the grid.
+ */
+@property --page { syntax: "<color>"; inherits: true; initial-value: #ffffff; }
+@property --tile-a { syntax: "<color>"; inherits: true; initial-value: #fdfdfd; }
+@property --tile-b { syntax: "<color>"; inherits: true; initial-value: #eef2df; }
+@property --tile-border { syntax: "<color>"; inherits: true; initial-value: #eeeeef; }
+@property --text-1 { syntax: "<color>"; inherits: true; initial-value: #262626; }
+@property --text-strong { syntax: "<color>"; inherits: true; initial-value: #000000; }
+@property --text-2 { syntax: "<color>"; inherits: true; initial-value: #6a6a6d; }
+@property --text-3 { syntax: "<color>"; inherits: true; initial-value: #696969; }
+@property --text-4 { syntax: "<color>"; inherits: true; initial-value: #8e8e8e; }
+@property --line { syntax: "<color>"; inherits: true; initial-value: #c8c8c8; }
+@property --line-soft { syntax: "<color>"; inherits: true; initial-value: rgba(200, 200, 200, 0.6); }
+@property --soft { syntax: "<color>"; inherits: true; initial-value: #eef2df; }
+@property --soft-border { syntax: "<color>"; inherits: true; initial-value: #dbe6b8; }
+@property --accent-ink { syntax: "<color>"; inherits: true; initial-value: #c6f432; }
+@property --chip { syntax: "<color>"; inherits: true; initial-value: #eeeeef; }
+@property --chip-hover { syntax: "<color>"; inherits: true; initial-value: #e4e4e6; }
+@property --raised { syntax: "<color>"; inherits: true; initial-value: #fbfbfb; }
+@property --knob { syntax: "<color>"; inherits: true; initial-value: #fbfbfb; }
+@property --icon { syntax: "<color>"; inherits: true; initial-value: #262626; }
+@property --dot { syntax: "<color>"; inherits: true; initial-value: rgba(106, 106, 109, 0.5); }
+@property --busy { syntax: "<color>"; inherits: true; initial-value: #c8c8c8; }
+
+:root,
+[data-theme="light"] {
+  --page: #ffffff;
+  --tile-a: #fdfdfd;
+  --tile-b: #eef2df;
+  --tile-border: #e0e0e3;
+  --text-1: #262626;
+  --text-strong: #000000;
+  --text-2: #6a6a6d;
+  --text-3: #696969;
+  --text-4: #8e8e8e;
+  --line: #c8c8c8;
+  --line-soft: rgba(200, 200, 200, 0.6);
+  --soft: #eef2df;
+  --soft-border: #dbe6b8;
+  /* Text and thin lines in the accent: same lime as the fills, in both themes */
+  --accent-ink: #c6f432;
+  --chip: #eeeeef;
+  --chip-hover: #e4e4e6;
+  --raised: #fbfbfb;
+  --knob: #fbfbfb;
+  --icon: #262626;
+  --dot: rgba(106, 106, 109, 0.5);
+  --busy: #c8c8c8;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --page: #0b0c0c;
+  --tile-a: #19191a;
+  --tile-b: #1a2108;
+  --tile-border: #2f3032;
+  --text-1: #ededed;
+  --text-strong: #ffffff;
+  --text-2: #9a9a9e;
+  --text-3: #a3a3a6;
+  --text-4: #707074;
+  --line: #3d3e40;
+  --line-soft: rgba(90, 90, 96, 0.6);
+  --soft: #20260f;
+  --soft-border: #36421a;
+  --accent-ink: #c6f432;
+  --chip: #27282a;
+  --chip-hover: #313235;
+  --raised: #222325;
+  --knob: #f4f4f4;
+  --icon: #ededed;
+  --dot: rgba(154, 154, 158, 0.5);
+  --busy: #3d3e40;
+  color-scheme: dark;
+}
+
+/* Constant across themes */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-html {
-  height: 100%;
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --accent: #c6f432;
+  --on-accent: #262626;
+  --danger: #e5484d;
+  --white: #fbfbfb;
+  --theme-duration: 520ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 * {
   box-sizing: border-box;
-  padding: 0;
   margin: 0;
+  padding: 0;
 }
 
-a {
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background: var(--page);
+  color: var(--text-1);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: --page var(--theme-duration) var(--ease-out) 200ms;
+}
+
+button {
+  font: inherit;
   color: inherit;
-  text-decoration: none;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+input {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
+}
+
+/* Zero specificity so any module class can make a squircle absolute */
+:where(.sq) {
+  position: relative;
+}
+
+.mono {
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --theme-duration: 0ms;
+  }
+}
+.tnum { font-variant-numeric: tabular-nums; }

@@ -1,0 +1,80 @@
+.toast {
+  position: absolute;
+  left: 20px;
+  top: 156px;
+  width: 180px;
+  height: 44px;
+}
+
+.toastBg {
+  width: 100%;
+  height: 44px;
+  overflow: hidden;
+  background: var(--soft);
+  transition: background-color 0.22s ease;
+}
+
+.toastBg[data-shown] {
+  background: var(--raised);
+}
+
+.content {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+
+.content[data-shown] {
+  opacity: 1;
+}
+
+.avatar {
+  position: absolute;
+  left: 7px;
+  top: 7px;
+}
+
+.avatar img {
+  display: block;
+  object-fit: cover;
+}
+
+.text {
+  position: absolute;
+  left: 39px;
+  top: 7px;
+  font-size: 13px;
+  line-height: normal;
+  color: var(--text-1);
+  white-space: nowrap;
+}
+
+.frame {
+  position: absolute;
+  left: 39px;
+  top: 23px;
+  font-size: 11px;
+  line-height: normal;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.close {
+  position: absolute;
+  left: 156px;
+  top: 10px;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  color: var(--line);
+  transition: color 160ms, transform 200ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .close:hover {
+    color: var(--text-1);
+  }
+}
+

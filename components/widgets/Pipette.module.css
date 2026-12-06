@@ -1,0 +1,101 @@
+.photoHit {
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: 216px;
+  height: 172px;
+  cursor: none;
+  touch-action: none;
+}
+
+.photo {
+  overflow: hidden;
+}
+
+.photo img {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+}
+
+.indicator {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* swatch sits up-right of the pointer, hex chip under it (Figma layout) */
+.pick {
+  position: absolute;
+  left: 8px;
+  top: -34px;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.18));
+}
+
+.hex {
+  position: absolute;
+  left: 20px;
+  top: -8px;
+  transform: translateX(-50%);
+  padding: 4px 6px 3px;
+  background: #fbfbfb;
+  font-size: 10px;
+  line-height: normal;
+  color: #3a3a3a;
+  white-space: nowrap;
+}
+
+.row {
+  position: absolute;
+  left: 20px;
+  top: 182px;
+  display: flex;
+  gap: 4px;
+  z-index: 3; /* new swatches fly in over the photo and the picker */
+}
+
+.swatch,
+.add {
+  position: relative;
+  width: 24px;
+  height: 24px;
+}
+
+.addBg {
+  display: grid;
+  place-items: center;
+  color: var(--text-4);
+  transition: color 160ms;
+}
+
+.addIcon {
+  display: grid;
+  transition: transform 360ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .add:hover .addBg {
+    color: var(--text-1);
+  }
+}
+
+.copied {
+  position: absolute;
+  left: 50%;
+  bottom: 30px;
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+.copiedBg {
+  padding: 4px 6px 3px;
+  background: var(--text-1);
+  color: var(--page);
+  font-size: 10px;
+  line-height: normal;
+  white-space: nowrap;
+}

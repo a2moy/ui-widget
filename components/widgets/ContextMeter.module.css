@@ -1,0 +1,124 @@
+.compact {
+  position: absolute;
+  right: 20px;
+  top: 16px;
+  z-index: 2;
+}
+
+.compact:disabled {
+  cursor: default;
+}
+
+.compactBg {
+  height: 23px;
+  padding: 5px 6px 6px;
+  display: flex;
+  align-items: center;
+  background: var(--chip);
+  transition: background 160ms;
+  overflow: hidden;
+}
+
+.compactBg[data-phase="done"] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+@media (hover: hover) {
+  .compact:not(:disabled):hover .compactBg {
+    background: var(--chip-hover);
+  }
+}
+
+.compactLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.amount {
+  position: absolute;
+  left: 20px;
+  top: 42px;
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.used {
+  font-weight: 500;
+  font-size: 28px;
+  line-height: normal;
+  color: var(--accent-ink);
+}
+
+.of {
+  font-size: 14px;
+  line-height: normal;
+  color: var(--text-2);
+}
+
+.field {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform-origin: 105px 148px;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Compacting: the whole grid gives a short press, like Bencho's meter */
+.field[data-squeeze] {
+  transform: scale(0.965);
+  transition-duration: 0.16s;
+  transition-timing-function: cubic-bezier(0.4, 0, 1, 1);
+}
+
+.dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: var(--soft);
+  pointer-events: auto;
+  transition:
+    background 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease,
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dot[data-on] {
+  background: var(--accent);
+  cursor: pointer;
+}
+
+/* Draining dots switch off on an ease-in, so they "drop" rather than fade */
+.dot:not([data-on]) {
+  transition-timing-function: cubic-bezier(0.55, 0, 0.75, 0.4), ease, cubic-bezier(0.22, 1, 0.36, 1);
+  transition-duration: 0.24s, 0.2s, 0.2s;
+}
+
+.dot[data-dim] {
+  opacity: 0.22;
+}
+
+.tipPos {
+  position: absolute;
+  width: max-content;
+  z-index: 3;
+  pointer-events: none;
+  translate: -50% -100%;
+}
+
+.tip {
+  display: block;
+  padding: 3px 5px 3px;
+  background: var(--raised);
+  font-size: 11px;
+  line-height: normal;
+  color: var(--text-1);
+  white-space: nowrap;
+  overflow: hidden;
+}

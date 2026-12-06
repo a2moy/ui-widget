@@ -1,0 +1,89 @@
+.wave {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  width: 182px;
+  height: 84px;
+  margin-top: -42px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.barSlot {
+  display: flex;
+  align-items: center;
+  height: 84px;
+}
+
+.bar {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 44px;
+  background: var(--accent);
+}
+
+.footer {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.hint {
+  position: absolute;
+  left: 63px; /* tile x = 83 */
+  top: 10px;
+  font-size: 13px;
+  line-height: normal;
+  color: var(--text-4);
+  white-space: nowrap;
+}
+
+.timer {
+  position: absolute;
+  left: 0;
+  top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  line-height: normal;
+  color: var(--text-4);
+}
+
+.recDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 1.5px;
+  background: var(--danger);
+  animation: rec 1.2s ease-in-out infinite;
+}
+
+@keyframes rec {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.delete {
+  color: var(--icon);
+}
+
+.deleteBg {
+  display: grid;
+  place-items: center;
+  background: var(--chip);
+}
+
+.mainBg {
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+}

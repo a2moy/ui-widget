@@ -1,0 +1,170 @@
+.previewPos {
+  position: absolute;
+  left: 12px;
+  top: 50px;
+}
+
+.preview {
+  background: var(--soft);
+  overflow: hidden;
+}
+
+.sk {
+  position: absolute;
+  height: 10px;
+  border-radius: 8px;
+  background: var(--soft-border);
+  transition: background 500ms var(--ease-out);
+}
+
+.preview[data-live] .sk:nth-child(1) {
+  background: var(--accent);
+  transition-delay: 120ms;
+}
+.preview[data-live] .sk:nth-child(2) {
+  transition-delay: 200ms;
+}
+.preview[data-live] .sk:nth-child(4) {
+  background: var(--text-1);
+  transition-delay: 280ms;
+}
+
+.live {
+  position: absolute;
+  right: 12px;
+  top: 10px;
+}
+
+.liveBg {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 6px 3px 5px;
+  background: var(--raised);
+  font-size: 10px;
+  line-height: normal;
+  color: var(--text-1);
+}
+
+.liveDot {
+  width: 5px;
+  height: 5px;
+  border-radius: 1.5px;
+  background: var(--accent);
+}
+
+@keyframes livePulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.step {
+  position: absolute;
+  left: 22px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 14px;
+  padding-left: 6px;
+}
+
+.line {
+  position: absolute;
+  left: 0;
+  top: -1px;
+  width: 1px;
+  height: 16px;
+  background: var(--soft);
+  transform-origin: top;
+}
+
+.text {
+  font-size: 11px;
+  line-height: normal;
+  color: var(--text-4);
+  white-space: pre;
+  display: inline-flex;
+  align-items: center;
+}
+
+.caret {
+  display: inline-block;
+  width: 5px;
+  height: 9px;
+  margin-left: 1px;
+  background: var(--accent);
+  border-radius: 1px;
+}
+
+.status {
+  display: grid;
+  width: 8px;
+  height: 8px;
+}
+
+.button {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  width: 180px;
+  height: 36px;
+}
+
+.button[aria-disabled="true"] {
+  cursor: progress;
+}
+
+.buttonBg {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.buttonLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.shimmer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.35) 50%, transparent 80%);
+  animation: shimmer 1.4s linear infinite;
+}
+
+@keyframes shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.dots i {
+  font-style: normal;
+  animation: dot 1.2s infinite;
+}
+.dots i:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.dots i:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.25;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+

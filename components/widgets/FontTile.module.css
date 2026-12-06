@@ -1,0 +1,81 @@
+.aa {
+  position: absolute;
+  left: 20px;
+  top: 2px;
+  font-family: var(--font-vf);
+  font-size: 103.673px;
+  line-height: normal;
+  color: var(--accent-ink);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.name {
+  position: absolute;
+  left: 20px;
+  top: 167px;
+  font-size: 17px;
+  line-height: normal;
+  color: var(--text-strong);
+}
+
+.weight {
+  position: absolute;
+  left: 20px;
+  top: 186px;
+  display: flex;
+  gap: 0.6ch;
+  font-size: 13px;
+  line-height: normal;
+  color: var(--text-2);
+}
+
+/* Wide invisible hit area around the slider */
+.hit {
+  position: absolute;
+  left: 162px;
+  top: 0;
+  width: 58px;
+  height: 220px;
+  cursor: ns-resize;
+  touch-action: none;
+}
+
+.track {
+  position: absolute;
+  left: 29.5px; /* 191.5 in tile coordinates */
+  top: 21px;
+  width: 1.5px;
+  height: 178px;
+  border-radius: 999px;
+  background: var(--line-soft);
+  overflow: hidden;
+}
+
+.fill {
+  width: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+  opacity: 0;
+  transition: opacity 240ms var(--ease-out);
+}
+
+.hit[data-active] .fill {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .hit:hover .fill {
+    opacity: 0.6;
+  }
+}
+
+.knobPos {
+  position: absolute;
+  left: 20px; /* 182 in tile coordinates */
+  top: 0;
+}
+
+.knob {
+  background: var(--knob);
+}
