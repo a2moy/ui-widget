@@ -7,7 +7,7 @@
  */
 @property --page { syntax: "<color>"; inherits: true; initial-value: #ffffff; }
 @property --tile-a { syntax: "<color>"; inherits: true; initial-value: #fdfdfd; }
-@property --tile-b { syntax: "<color>"; inherits: true; initial-value: #e6ede9; }
+@property --tile-b { syntax: "<color>"; inherits: true; initial-value: #eef2df; }
 @property --tile-border { syntax: "<color>"; inherits: true; initial-value: #eeeeef; }
 @property --text-1 { syntax: "<color>"; inherits: true; initial-value: #262626; }
 @property --text-strong { syntax: "<color>"; inherits: true; initial-value: #000000; }
@@ -16,8 +16,9 @@
 @property --text-4 { syntax: "<color>"; inherits: true; initial-value: #8e8e8e; }
 @property --line { syntax: "<color>"; inherits: true; initial-value: #c8c8c8; }
 @property --line-soft { syntax: "<color>"; inherits: true; initial-value: rgba(200, 200, 200, 0.6); }
-@property --soft { syntax: "<color>"; inherits: true; initial-value: #e6ede9; }
-@property --soft-border { syntax: "<color>"; inherits: true; initial-value: #cfe2d7; }
+@property --soft { syntax: "<color>"; inherits: true; initial-value: #eef2df; }
+@property --soft-border { syntax: "<color>"; inherits: true; initial-value: #dbe6b8; }
+@property --accent-ink { syntax: "<color>"; inherits: true; initial-value: #c6f432; }
 @property --chip { syntax: "<color>"; inherits: true; initial-value: #eeeeef; }
 @property --chip-hover { syntax: "<color>"; inherits: true; initial-value: #e4e4e6; }
 @property --raised { syntax: "<color>"; inherits: true; initial-value: #fbfbfb; }
@@ -30,7 +31,7 @@
 [data-theme="light"] {
   --page: #ffffff;
   --tile-a: #fdfdfd;
-  --tile-b: #e6ede9;
+  --tile-b: #eef2df;
   --tile-border: #e0e0e3;
   --text-1: #262626;
   --text-strong: #000000;
@@ -39,8 +40,10 @@
   --text-4: #8e8e8e;
   --line: #c8c8c8;
   --line-soft: rgba(200, 200, 200, 0.6);
-  --soft: #e6ede9;
-  --soft-border: #cfe2d7;
+  --soft: #eef2df;
+  --soft-border: #dbe6b8;
+  /* Text and thin lines in the accent: same lime as the fills, in both themes */
+  --accent-ink: #c6f432;
   --chip: #eeeeef;
   --chip-hover: #e4e4e6;
   --raised: #fbfbfb;
@@ -54,7 +57,7 @@
 [data-theme="dark"] {
   --page: #0b0c0c;
   --tile-a: #19191a;
-  --tile-b: #0f2418;
+  --tile-b: #1a2108;
   --tile-border: #2f3032;
   --text-1: #ededed;
   --text-strong: #ffffff;
@@ -63,8 +66,9 @@
   --text-4: #707074;
   --line: #3d3e40;
   --line-soft: rgba(90, 90, 96, 0.6);
-  --soft: #1b2a22;
-  --soft-border: #29402f;
+  --soft: #20260f;
+  --soft-border: #36421a;
+  --accent-ink: #c6f432;
   --chip: #27282a;
   --chip-hover: #313235;
   --raised: #222325;
@@ -77,7 +81,7 @@
 
 /* Constant across themes */
 :root {
-  --accent: #11e56c;
+  --accent: #c6f432;
   --on-accent: #262626;
   --danger: #e5484d;
   --white: #fbfbfb;
@@ -123,7 +127,7 @@ input {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-ink);
   outline-offset: 2px;
 }
 

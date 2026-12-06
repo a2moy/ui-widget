@@ -37,7 +37,7 @@ export function Pomodoro({ delay }: WidgetProps) {
   const [hover, setHover] = useState(false);
   const [resetting, setResetting] = useState(false);
   // The dial is a seconds lap: one full turn = one minute of the countdown,
-  // so the green fill visibly moves every second. Digits stay real.
+  // so the accent fill visibly moves every second. Digits stay real.
   const secondsPassed = p.ready ? (60 - (p.remaining % 60)) % 60 : 28;
   const passed = (i: number) => i !== 0 && i <= secondsPassed;
 

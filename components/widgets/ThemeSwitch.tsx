@@ -52,7 +52,7 @@ export function ThemeSwitch({ delay }: WidgetProps) {
           width={72}
           height={36}
           className={s.track}
-          animate={{ backgroundColor: light ? "#11E56C" : "#3D3E40" }}
+          animate={{ backgroundColor: light ? "#C6F432" : "#3D3E40" }}
           transition={fade}
         >
           <Squircle

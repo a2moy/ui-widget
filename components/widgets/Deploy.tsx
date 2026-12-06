@@ -122,7 +122,7 @@ export function Deploy({ delay }: WidgetProps) {
                         transition={fade}
                         style={{ display: "grid" }}
                       >
-                        <Icon name="checkCircle" size={8} color="var(--accent)" />
+                        <Icon name="checkCircle" size={8} color="var(--accent-ink)" />
                       </motion.span>
                     ) : (
                       <motion.span
@@ -133,7 +133,7 @@ export function Deploy({ delay }: WidgetProps) {
                         transition={{ ...fade, delay: label.length * 0.018 }}
                         style={{ display: "grid", animation: "spin 0.8s linear infinite" }}
                       >
-                        <Icon name="progress" size={8} color="var(--accent)" />
+                        <Icon name="progress" size={8} color="var(--accent-ink)" />
                       </motion.span>
                     )}
                   </AnimatePresence>
@@ -153,7 +153,7 @@ export function Deploy({ delay }: WidgetProps) {
           width={180}
           height={36}
           className={s.buttonBg}
-          animate={{ backgroundColor: busy ? "var(--busy)" : "#11E56C" }}
+          animate={{ backgroundColor: busy ? "var(--busy)" : "#C6F432" }}
           transition={fade}
         >
           {busy && <span className={s.shimmer} />}

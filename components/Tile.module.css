@@ -4,7 +4,7 @@
 .cascade {
   transition-property: --tile-a, --tile-b, --tile-border, --text-1, --text-strong, --text-2, --text-3,
     --text-4, --line, --line-soft, --soft, --soft-border, --chip, --chip-hover, --raised, --knob, --icon,
-    --dot, --busy;
+    --dot, --busy, --accent-ink;
   transition-duration: var(--theme-duration);
   transition-timing-function: var(--ease-out);
   transition-delay: var(--delay, 0ms);

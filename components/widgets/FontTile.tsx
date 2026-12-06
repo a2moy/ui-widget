@@ -90,7 +90,7 @@ export function FontTile({ delay }: WidgetProps) {
             radius={4}
             width={20}
             height={20}
-            border={{ width: 1.5, color: active ? "var(--accent)" : "var(--line)" }}
+            border={{ width: 1.5, color: active ? "var(--accent-ink)" : "var(--line)" }}
             className={s.knob}
           />
         </motion.div>

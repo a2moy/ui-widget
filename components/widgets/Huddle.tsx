@@ -66,7 +66,7 @@ export function Huddle({ delay }: WidgetProps) {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={fade}
-              style={{ display: "inline-flex", color: joined ? "var(--accent)" : undefined }}
+              style={{ display: "inline-flex", color: joined ? "var(--accent-ink)" : undefined }}
             >
               {joined ? <RollingText value={clock} /> : huddle.time}
             </motion.span>
@@ -162,7 +162,7 @@ export function Huddle({ delay }: WidgetProps) {
           <Squircle
             radius={8}
             className={s.primaryBg}
-            animate={{ backgroundColor: joined ? "#E5484D" : "#11E56C" }}
+            animate={{ backgroundColor: joined ? "#E5484D" : "#C6F432" }}
             transition={fade}
           >
             <AnimatePresence mode="popLayout" initial={false}>

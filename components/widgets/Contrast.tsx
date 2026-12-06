@@ -13,7 +13,7 @@ import s from "./Contrast.module.css";
 
 const W = 216;
 const H = 172;
-const ACCENT = rgbToHsv(hexToRgb("#11E56C"));
+const ACCENT = rgbToHsv(hexToRgb("#C6F432"));
 const HUE = ACCENT.h;
 // The reference is the tile surface (top colour of its gradient), per theme.
 const SURFACE: Record<string, RGB> = { light: hexToRgb("#FDFDFD"), dark: hexToRgb("#19191A") };

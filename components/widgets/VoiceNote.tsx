@@ -188,7 +188,7 @@ export function VoiceNote({ delay }: WidgetProps) {
         >
           <Squircle radius={8} width={34} height={34} className={s.mainBg}>
             <Swap id={phase}>
-              <Icon name={phase === "idle" ? "mic" : phase === "rec" ? "send" : "check"} size={24} color="#262626" />
+              <Icon name={phase === "idle" ? "mic" : phase === "rec" ? "send" : "check"} size={24} color="var(--on-accent)" />
             </Swap>
           </Squircle>
         </motion.button>

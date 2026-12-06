@@ -22,8 +22,20 @@ function today() {
 
 export function Todo({ delay }: WidgetProps) {
   const [tasks, setTasks] = useState<Task[]>(initial);
-  const [date, setDate] = useState("Sun 6. Dec");
-  useEffect(() => setDate(today()), []);
+  // The visitor's own date, set on the client (the page is static, so the
+  // server can't know it). It rolls over by itself at local midnight.
+  const [date, setDate] = useState("");
+  useEffect(() => {
+    let t: ReturnType<typeof setTimeout>;
+    const tick = () => {
+      setDate(today());
+      const now = new Date();
+      const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      t = setTimeout(tick, midnight.getTime() - now.getTime() + 50);
+    };
+    tick();
+    return () => clearTimeout(t);
+  }, []);
 
   const visible = tasks.slice(-VISIBLE);
   const done = tasks.filter((t) => t.done).length;

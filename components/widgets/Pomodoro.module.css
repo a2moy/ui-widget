@@ -22,7 +22,7 @@
 }
 
 .tick[data-major][data-on] {
-  stroke: var(--accent);
+  stroke: var(--accent-ink);
 }
 
 .dial[data-resetting] .tick {
@@ -45,7 +45,7 @@
   font-weight: 500;
   font-size: 48px;
   line-height: normal;
-  color: var(--accent);
+  color: var(--accent-ink);
   white-space: nowrap;
   /* Figma: top = 50% - 28px */
   margin-top: 6px;
