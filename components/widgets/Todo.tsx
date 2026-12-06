@@ -68,15 +68,18 @@ export function Todo({ delay }: WidgetProps) {
                   radius={4}
                   width={16}
                   height={16}
-                  border={{ color: t.done ? "var(--accent)" : "var(--box-border)" }}
+                  border={{ color: "var(--box-border)" }}
                   className={s.box}
                 >
+                  {/* Checked: the whole box fills, with a check on top */}
                   <motion.span
                     className={s.fill}
                     initial={false}
                     animate={{ opacity: t.done ? 1 : 0 }}
                     transition={fade}
-                  />
+                  >
+                    <Icon name="check" size={12} />
+                  </motion.span>
                 </Squircle>
                 <span className={s.text}>
                   {t.text}
