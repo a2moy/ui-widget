@@ -1,0 +1,160 @@
+.swipe {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.swipe:active {
+  cursor: grabbing;
+}
+
+.coverWrap {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 230px;
+  height: 278px;
+  margin: -139px 0 0 -115px;
+}
+
+.cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.shade {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 220px;
+  height: 72px;
+  background: linear-gradient(to bottom, rgba(38, 38, 38, 0) 2.5%, #262626);
+  pointer-events: none;
+}
+
+.chip {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  height: 26px;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(230, 237, 233, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: normal;
+  color: #3a3a3a;
+  white-space: nowrap;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Tiny equaliser: collapses to a dot when paused */
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.5px;
+  height: 9px;
+  width: 9.5px;
+}
+
+.bars i {
+  width: 2px;
+  height: 100%;
+  border-radius: 1px;
+  background: #3a3a3a;
+  transform-origin: bottom;
+  transform: scaleY(0.25);
+  transition: transform 300ms var(--ease-out);
+}
+
+.bars[data-playing] i {
+  animation: eq 900ms ease-in-out infinite;
+}
+.bars[data-playing] i:nth-child(2) {
+  animation-delay: -300ms;
+  animation-duration: 700ms;
+}
+.bars[data-playing] i:nth-child(3) {
+  animation-delay: -550ms;
+  animation-duration: 1100ms;
+}
+
+@keyframes eq {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.meta {
+  position: absolute;
+  left: 20px;
+  top: 160px;
+  width: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.titles {
+  position: relative;
+  width: 130px;
+  height: 36px;
+}
+
+.title {
+  font-size: 17px;
+  line-height: normal;
+  color: #fbfbfb;
+  white-space: nowrap;
+}
+
+.artist {
+  margin-top: 1px;
+  font-size: 14px;
+  line-height: normal;
+  color: #eeeeef;
+  white-space: nowrap;
+}
+
+.play {
+  pointer-events: auto;
+}
+
+.playBg {
+  display: grid;
+  place-items: center;
+  background: #fbfbfb;
+}
+
+.progress {
+  position: absolute;
+  left: 21px;
+  top: 202px;
+  width: 178px;
+  height: 2px;
+  border-radius: 999px;
+  background: #696969;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.progressFill {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: #e6ede9;
+  transform-origin: left center;
+}

@@ -1,0 +1,63 @@
+.field {
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: 216px;
+  height: 172px;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.gradient {
+  overflow: hidden;
+  background:
+    linear-gradient(to top, #000000, rgba(0, 0, 0, 0)),
+    linear-gradient(to right, #ffffff, hsl(var(--hue) 100% 50%));
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+}
+
+.knob {
+  position: absolute;
+  left: 0;
+  top: 0;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.3));
+  pointer-events: none;
+}
+
+.swatch {
+  position: absolute;
+  left: 20px;
+  top: 182px;
+}
+
+.ratio {
+  position: absolute;
+  left: 49px;
+  top: 187px;
+  display: flex;
+  font-size: 14px;
+  line-height: normal;
+  color: var(--text-1);
+  white-space: nowrap;
+}
+
+.ratioOf {
+  color: var(--text-3);
+}
+
+.badge {
+  position: absolute;
+  right: 20px;
+  top: 187px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+  line-height: normal;
+  color: var(--text-1);
+}

@@ -1,0 +1,64 @@
+/* Every themed variable transitions with this tile's cascade delay. The
+   values are inherited by the tile's children, so the whole tile flips
+   at once while the grid ripples outward from the switch. */
+.cascade {
+  transition-property: --tile-a, --tile-b, --tile-border, --text-1, --text-strong, --text-2, --text-3,
+    --text-4, --line, --line-soft, --soft, --soft-border, --chip, --chip-hover, --raised, --knob, --icon,
+    --dot, --busy;
+  transition-duration: var(--theme-duration);
+  transition-timing-function: var(--ease-out);
+  transition-delay: var(--delay, 0ms);
+  width: 220px;
+  height: 220px;
+}
+
+.tile {
+  overflow: hidden;
+  background: linear-gradient(164.98deg, var(--tile-a) 54.528%, var(--tile-b) 133.29%);
+  color: var(--text-1);
+  isolation: isolate;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.bare {
+  background: var(--tile-a);
+}
+
+.label {
+  position: absolute;
+  left: 20px;
+  top: 20px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: normal;
+  white-space: nowrap;
+  z-index: 2;
+}
+
+.labelTitle {
+  color: var(--text-2);
+  font-weight: 400;
+}
+
+.labelDotWrap {
+  display: flex;
+  align-items: center;
+  padding-top: 2px;
+}
+
+.labelDot {
+  width: 3px;
+  height: 3px;
+  border-radius: 0.5px;
+  background: var(--dot);
+}
+
+.labelValue {
+  color: var(--text-1);
+  font-weight: 500;
+  display: inline-flex;
+}

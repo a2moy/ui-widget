@@ -1,0 +1,100 @@
+.dial {
+  position: absolute;
+  left: 3.87px;
+  top: 3.87px;
+  overflow: visible;
+}
+
+.tick {
+  stroke: var(--line);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  transition: stroke 420ms var(--ease-out);
+}
+
+.tick[data-on] {
+  stroke: var(--text-4);
+}
+
+.tick[data-major] {
+  stroke: var(--text-3);
+  stroke-width: 2;
+}
+
+.tick[data-major][data-on] {
+  stroke: var(--accent);
+}
+
+.dial[data-resetting] .tick {
+  transition-duration: 260ms;
+}
+
+.center {
+  position: absolute;
+  left: 40px;
+  right: 40px;
+  top: 64px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.time {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 48px;
+  line-height: normal;
+  color: var(--accent);
+  white-space: nowrap;
+  /* Figma: top = 50% - 28px */
+  margin-top: 6px;
+  will-change: transform, filter;
+}
+
+.controls {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.ctrl {
+  color: var(--icon);
+}
+
+.ctrlBg {
+  display: grid;
+  place-items: center;
+  background: var(--chip);
+  transition: background 160ms;
+}
+
+@media (hover: hover) {
+  .ctrl:hover .ctrlBg {
+    background: var(--chip-hover);
+  }
+}
+
+.ctrl[data-spin] svg {
+  transition: transform 500ms var(--ease-out);
+}
+
+.session {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 139px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: normal;
+  color: var(--text-3);
+  white-space: nowrap;
+  display: flex;
+  justify-content: center;
+  gap: 0.6ch;
+  pointer-events: none;
+}
