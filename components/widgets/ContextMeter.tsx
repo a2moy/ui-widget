@@ -16,6 +16,8 @@ const DOTS = COLS * ROWS;
 const DOT_CLIP = squircleClip(10, 10, 2);
 const dotX = (c: number) => 20 + (c * 170) / (COLS - 1);
 const dotY = (r: number) => 106 + r * 14;
+const tipLeft = (dot: number) => Math.min(168, Math.max(20, dotX(dot % COLS) + 5));
+const tipTop = (dot: number) => dotY(Math.floor(dot / COLS)) - 4;
 
 type Cat = { id: string; label: string; tokens: number };
 type Phase = "idle" | "compacting" | "done";
@@ -176,27 +178,15 @@ export function ContextMeter({ delay }: WidgetProps) {
         {hover && hovered && (
           <motion.div
             className={s.tipPos}
-            initial={{ opacity: 0 }}
-            animate={{
-              opacity: 1,
-              left: Math.min(168, Math.max(20, dotX(hover.dot % COLS) + 5)),
-              top: dotY(Math.floor(hover.dot / COLS)) - 4,
-            }}
+            // Appears right at the dot, then glides between dots.
+            initial={{ opacity: 0, left: tipLeft(hover.dot), top: tipTop(hover.dot) }}
+            animate={{ opacity: 1, left: tipLeft(hover.dot), top: tipTop(hover.dot) }}
             exit={{ opacity: 0, transition: fade }}
             transition={{ default: glide, opacity: fade }}
           >
+            {/* Label swaps instantly so the chip always hugs its text */}
             <Squircle radius={4} border={{ color: "var(--tile-border)" }} className={s.tip}>
-              <AnimatePresence mode="popLayout" initial={false}>
-                <motion.span
-                  key={hovered.id}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={fade}
-                >
-                  {hovered.label}
-                </motion.span>
-              </AnimatePresence>
+              {hovered.label}
             </Squircle>
           </motion.div>
         )}

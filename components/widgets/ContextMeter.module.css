@@ -106,12 +106,14 @@
 
 .tipPos {
   position: absolute;
+  width: max-content;
   z-index: 3;
   pointer-events: none;
   translate: -50% -100%;
 }
 
 .tip {
+  display: block;
   padding: 3px 5px 3px;
   background: var(--raised);
   font-size: 11px;

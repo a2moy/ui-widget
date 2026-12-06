@@ -35,18 +35,15 @@ export const metadata: Metadata = {
 };
 
 // Runs before paint so the stored / system theme never flashes.
-const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t}catch(e){}})()`;
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en"
       className={`${sans.variable} ${mono.variable} ${variable.variable}`}
+      // Always opens in light mode; the switch tile toggles dark for the visit.
+      data-theme="light"
       suppressHydrationWarning
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
       <body>{children}</body>
     </html>
   );
