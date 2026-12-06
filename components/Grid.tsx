@@ -21,9 +21,9 @@ import { ThemeSwitch } from "./widgets/ThemeSwitch";
 export type WidgetProps = { delay: number };
 
 const widgets: ComponentType<WidgetProps>[] = [
-  Todo, Pomodoro, Music, FontTile,
-  Huddle, VoiceNote, Pipette, Contrast,
-  Comments, ContextMeter, Deploy, ThemeSwitch,
+  Todo, Music, Pomodoro, FontTile,
+  Huddle, VoiceNote, Pipette, Comments,
+  Contrast, ContextMeter, Deploy, ThemeSwitch,
 ];
 
 const GAP = 16;
